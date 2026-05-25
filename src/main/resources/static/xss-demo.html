@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demonstração XSS</title>
+</head>
+<body>
+  <h1>Demonstração conceitual de XSS</h1>
+  <p>Esta página demonstra a correção: o conteúdo do usuário é renderizado apenas como texto.</p>
+
+  <label>Comentário:</label>
+  <input id="comment" value="Texto comum do usuário" />
+  <button onclick="renderizar()">Renderizar</button>
+
+  <h2>Saída segura com textContent</h2>
+  <div id="safeOutput"></div>
+
+  <p><strong>Discussão:</strong> evitar <code>innerHTML</code> reduz o risco no frontend, e o backend ainda valida e sanitiza os comentários.</p>
+
+  <script>
+    function renderizar() {
+      const valor = document.getElementById("comment").value;
+      document.getElementById("safeOutput").textContent = valor;
+    }
+  </script>
+</body>
+</html>

@@ -2,9 +2,9 @@ package br.unipar.frameworks.controller;
 
 import br.unipar.frameworks.model.Product;
 import br.unipar.frameworks.repository.ProductRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
@@ -17,8 +17,8 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> listProducts() {
-        return productRepository.findAll();
+    public Page<Product> listProducts(Pageable pageable) {
+        return productRepository.findAll(pageable);
     }
 
     @PostMapping

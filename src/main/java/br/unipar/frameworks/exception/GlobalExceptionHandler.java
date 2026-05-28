@@ -1,10 +1,12 @@
 package br.unipar.frameworks.exception;
 
 import jakarta.validation.ConstraintViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -39,9 +41,19 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handle(Exception exception) {
+        if (exception instanceof ResponseStatusException responseStatusException) {
+            return ResponseEntity.status(responseStatusException.getStatusCode()).body(Map.of(
+                    "timestamp", LocalDateTime.now().toString(),
+                    "error", "RequestError",
+                    "message", responseStatusException.getReason() != null
+                            ? responseStatusException.getReason()
+                            : "Falha ao processar a requisicao."
+            ));
+        }
+
         return ResponseEntity.internalServerError().body(Map.of(
                 "timestamp", LocalDateTime.now().toString(),
-                "error", exception.getClass().getSimpleName(),
+                "error", HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(),
                 "message", "Erro interno inesperado. Consulte os logs da aplicacao."
         ));
     }

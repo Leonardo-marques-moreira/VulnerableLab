@@ -2,9 +2,9 @@ package br.unipar.frameworks.controller;
 
 import br.unipar.frameworks.model.User;
 import br.unipar.frameworks.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
@@ -17,8 +17,8 @@ public class UserController {
     }
 
     @GetMapping
-    public List<User> listUsers() {
-        return userRepository.findAll();
+    public Page<User> listUsers(Pageable pageable) {
+        return userRepository.findAll(pageable);
     }
 
     @GetMapping("/{id}")
@@ -27,13 +27,13 @@ public class UserController {
     }
 
     @GetMapping("/search-safe")
-    public List<User> safeSearch(@RequestParam String term) {
-        return userRepository.safeSearchByName(term);
+    public Page<User> safeSearch(@RequestParam String term, Pageable pageable) {
+        return userRepository.safeSearchByName(term, pageable);
     }
 
     @GetMapping("/search-unsafe")
-    public List<User> unsafeSearch(@RequestParam String term) {
+    public Page<User> unsafeSearch(@RequestParam String term, Pageable pageable) {
         // Sprint 02 - Fase 02: o endpoint legado agora usa consulta parametrizada.
-        return userRepository.safeSearchByName(term);
+        return userRepository.safeSearchByName(term, pageable);
     }
 }
